@@ -121,8 +121,19 @@ def get_recent_metrics(limit=1):
     rows = cursor.fetchall()
     conn.close()
     result = {}
+    # 映射前端期望的字段名
+    mapping = {
+        'Database CPU Time Ratio': 'cpu_ratio',
+        'Database Wait Time Ratio': 'wait_ratio',
+        'User Transaction Per Sec': 'tps',
+        'SQL Service Response Time': 'response_time',
+        'Current OS Load': 'load',
+        'Physical Reads Per Sec': 'phys_reads',
+        'Physical Writes Per Sec': 'phys_writes',
+    }
     for row in rows:
-        result[row["metric_name"]] = row["value"]
+        key = mapping.get(row["metric_name"], row["metric_name"])
+        result[key] = row["value"]
     if rows:
         result["timestamp"] = rows[0]["timestamp"]
     return result

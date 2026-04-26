@@ -43,7 +43,7 @@ const cards = ref([
 ])
 
 async function fetchSummary() {
-  const res = await axios.get('/api/dashboard/summary')
+  const res = await axios.get('/dashboard/summary')
   const data = res.data
   if (data === 'no_data') return
   cards.value[0].value = data.cpu_ratio?.toFixed(1) ?? '--'
@@ -54,7 +54,7 @@ async function fetchSummary() {
 }
 
 async function fetchCpuTimeSeries() {
-  const res = await axios.get('/api/dashboard/time-series', { params: { metric: 'Database CPU Time Ratio', minutes: 10 } })
+  const res = await axios.get('/dashboard/time-series', { params: { metric: 'Database CPU Time Ratio', minutes: 10 } })
   const series = res.data
   const times = series.map(s => s.time)
   const values = series.map(s => s.value)
@@ -71,7 +71,7 @@ async function fetchCpuTimeSeries() {
 }
 
 async function fetchWaitEvents() {
-  const res = await axios.get('/api/dashboard/wait-events')
+  const res = await axios.get('/dashboard/wait-events')
   const events = res.data
   if (!waitChartInstance) {
     waitChartInstance = echarts.init(waitChartRef.value)

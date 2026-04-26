@@ -44,6 +44,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { Search } from '@element-plus/icons-vue'   // 新增
 import axios from 'axios'
 
 const searchQuery = ref('')
@@ -55,9 +56,15 @@ const newAnnotation = ref('')
 const newTags = ref('')
 
 async function search() {
+  console.log('search() called, query:', searchQuery.value)
   if (!searchQuery.value) return
-  const res = await axios.get('/dict/search', { params: { q: searchQuery.value } })
-  searchResults.value = res.data
+  try {
+    const res = await axios.get('/dict/search', { params: { q: searchQuery.value } })
+    console.log('response:', res.data)
+    searchResults.value = res.data
+  } catch (e) {
+    console.error(e)
+  }
 }
 
 async function selectObject(row) {

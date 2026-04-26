@@ -22,3 +22,6 @@ for r in rows:
     print(r)
 cursor.close()
 conn.close()
+
+from collectors.dict_collector import collect_dict
+collect_dict()
