@@ -1,0 +1,9 @@
+[project]
+name = "oracle-monitor"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = [
+    "apscheduler>=3.11.2",
+    "fastapi>=0.128.8",
+    "oracledb>=3.4.2",
+]
