@@ -54,7 +54,7 @@ def init_db():
         )
     """)
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS dict_ (
+        CREATE TABLE IF NOT EXISTS dict_objects (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             owner TEXT,
             object_name TEXT,
