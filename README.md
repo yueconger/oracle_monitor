@@ -126,3 +126,16 @@ cd frontend
 npm install
 npm run dev
 ```
+
+# 后端启动
+```angular2html
+uvicorn backend.main:app --reload --host 0.0.0.0 --port 8008
+```
+
+![img.png](img.png)
+
+![img_1.png](img_1.png)
+
+![img_2.png](img_2.png)
+
+![img_3.png](img_3.png)
